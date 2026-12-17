@@ -1,0 +1,6 @@
+{
+  "name": "assignment-08-mongodb-crud",
+  "version": "1.0.0",
+  "scripts": { "start": "node crud.js" },
+  "dependencies": { "mongodb": "^6.12.0" }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "assignment-07-mongodb-setup",
+  "version": "1.0.0",
+  "scripts": { "seed": "node setup.js" },
+  "dependencies": { "mongodb": "^6.12.0" }
+}

@@ -1,0 +1,11 @@
+require('dotenv').config();
+const express = require('express');
+const { MongoClient, ObjectId } = require('mongodb');
+const app = express(); app.use(express.json());
+const client = new MongoClient(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017'); let students;
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
+app.post('/students', async (req, res) => { const { name, age, course } = req.body; if (!name || !age || !course) return res.status(400).json({ error: 'name, age and course are required' }); const r = await students.insertOne({ name, age: Number(age), course }); res.status(201).json(await students.findOne({ _id: r.insertedId })); });
+app.get('/students', async (req, res) => res.json(await students.find().toArray()));
+app.put('/students/:id', async (req, res) => { if (!ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid ID' }); const r = await students.findOneAndUpdate({ _id: new ObjectId(req.params.id) }, { $set: req.body }, { returnDocument: 'after' }); r ? res.json(r) : res.status(404).json({ error: 'Student not found' }); });
+app.delete('/students/:id', async (req, res) => { if (!ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid ID' }); const r = await students.deleteOne({ _id: new ObjectId(req.params.id) }); r.deletedCount ? res.status(204).end() : res.status(404).json({ error: 'Student not found' }); });
+async function start() { await client.connect(); students = client.db('studentDB').collection('students'); app.listen(process.env.PORT || 3000, () => console.log('API running')); } start().catch(console.error);
